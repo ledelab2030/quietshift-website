@@ -1,0 +1,51 @@
+---
+import Divider from "./Divider.astro";
+import { seasons, seasonsSection } from "../config/site";
+
+const statusStyles: Record<string, string> = {
+  live: "text-amber",
+  current: "text-amber",
+  upcoming: "text-sand/60",
+};
+---
+
+<section id="seasons" class="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
+  <Divider />
+
+  <div class="reveal mx-auto max-w-2xl text-center">
+    <p class="eyebrow">
+      <span data-lang-content="en">{seasonsSection.eyebrow.en}</span>
+      <span data-lang-content="es">{seasonsSection.eyebrow.es}</span>
+    </p>
+    <h2 class="font-display mt-4 text-3xl font-medium text-parchment sm:text-4xl">
+      <span data-lang-content="en">{seasonsSection.heading.en}</span>
+      <span data-lang-content="es">{seasonsSection.heading.es}</span>
+    </h2>
+  </div>
+
+  <ol class="mt-14 divide-y divide-sand/15 border-y border-sand/15">
+    {
+      seasons.map((season) => (
+        <li class="reveal flex flex-col gap-3 py-6 sm:flex-row sm:items-baseline sm:gap-8">
+          <span class="font-display w-16 shrink-0 text-2xl text-amber/80">{season.number}</span>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-baseline gap-3">
+              <h3 class="font-display text-xl text-parchment">
+                <span data-lang-content="en">{season.titleEn}</span>
+                <span data-lang-content="es">{season.titleEs}</span>
+              </h3>
+              <span class={`text-xs font-semibold uppercase tracking-wide ${statusStyles[season.status]}`}>
+                <span data-lang-content="en">{seasonsSection.statusLabels[season.status].en}</span>
+                <span data-lang-content="es">{seasonsSection.statusLabels[season.status].es}</span>
+              </span>
+            </div>
+            <p class="mt-2 max-w-2xl text-sm text-parchment/75 sm:text-base">
+              <span data-lang-content="en">{season.descriptionEn}</span>
+              <span data-lang-content="es">{season.descriptionEs}</span>
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

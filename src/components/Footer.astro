@@ -1,0 +1,29 @@
+---
+import Divider from "./Divider.astro";
+import { brand, footer, withBase } from "../config/site";
+---
+
+<footer class="mx-auto max-w-6xl px-5 pb-10 sm:px-8">
+  <Divider />
+  <div class="flex flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
+    <p class="font-display text-sm uppercase tracking-[0.2em] text-sand">Quiet Shift</p>
+
+    <nav class="flex flex-wrap items-center justify-center gap-5 text-sm text-parchment/75" aria-label="Footer">
+      <a href={brand.youtubeUrl} target="_blank" rel="noopener noreferrer" class="hover:text-amber">
+        <span data-lang-content="en">{footer.links.youtube.en}</span>
+        <span data-lang-content="es">{footer.links.youtube.es}</span>
+      </a>
+      <a href="#book" class="hover:text-amber">
+        <span data-lang-content="en">{footer.links.waitlist.en}</span>
+        <span data-lang-content="es">{footer.links.waitlist.es}</span>
+      </a>
+      <a href={withBase("/privacy")} class="hover:text-amber">
+        <span data-lang-content="en">{footer.links.privacy.en}</span>
+        <span data-lang-content="es">{footer.links.privacy.es}</span>
+      </a>
+      <a href={`mailto:${brand.contactEmail}`} class="hover:text-amber">{brand.contactEmail}</a>
+    </nav>
+  </div>
+
+  <p class="mt-8 text-center text-xs text-sand/70 sm:text-left">{footer.legal}</p>
+</footer>

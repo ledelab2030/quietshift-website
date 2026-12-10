@@ -1,0 +1,75 @@
+---
+import { season2Episodes, episodesSection, esEpisodeNote, brand } from "../config/site";
+---
+
+<section id="episodes" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+  <div class="reveal mx-auto max-w-2xl text-center">
+    <p class="eyebrow">
+      <span data-lang-content="en">{episodesSection.eyebrow.en}</span>
+      <span data-lang-content="es">{episodesSection.eyebrow.es}</span>
+    </p>
+    <h2 class="font-display mt-4 text-3xl font-medium text-parchment sm:text-4xl">
+      <span data-lang-content="en">{episodesSection.heading.en}</span>
+      <span data-lang-content="es">{episodesSection.heading.es}</span>
+    </h2>
+    <p data-lang-content="es" class="mt-4 text-sm italic text-sand">{esEpisodeNote.es}</p>
+  </div>
+
+  <ol class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      season2Episodes.map((ep, i) => (
+        <li
+          class="reveal flex flex-col justify-between rounded-2xl border border-sand/15 bg-indigo/40 p-6"
+          style={`transition-delay: ${Math.min(i, 5) * 60}ms`}
+        >
+          <div>
+            <p class="font-display text-sm uppercase tracking-[0.16em] text-amber">{ep.code}</p>
+            <h3 class="font-display mt-3 text-lg leading-snug text-parchment">
+              <span data-lang-content="en">{ep.titleEn}</span>
+              <span data-lang-content="es">{ep.titleEs}</span>
+            </h3>
+            <p class="mt-3 text-sm text-sand">
+              <span data-lang-content="en">{ep.themeEn}</span>
+              <span data-lang-content="es">{ep.themeEs}</span>
+            </p>
+          </div>
+
+          <div class="mt-6">
+            {ep.status === "live" && ep.youtubeUrl ? (
+              <a
+                href={ep.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm font-semibold text-amber hover:underline"
+              >
+                <span data-lang-content="en">{episodesSection.watchLabel.en} →</span>
+                <span data-lang-content="es">{episodesSection.watchLabel.es} →</span>
+              </a>
+            ) : (
+              <span class="text-sm font-medium text-sand/70">
+                <span data-lang-content="en">{episodesSection.comingSoon.en}</span>
+                <span data-lang-content="es">{episodesSection.comingSoon.es}</span>
+              </span>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="reveal mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-sand/15 bg-teal/40 p-6 text-center sm:flex-row sm:text-left">
+    <p class="text-sm text-parchment/85">
+      <span data-lang-content="en">{episodesSection.season1Callout.en}</span>
+      <span data-lang-content="es">{episodesSection.season1Callout.es}</span>
+    </p>
+    <a
+      href={brand.season1PlaylistUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="whitespace-nowrap text-sm font-semibold text-amber hover:underline"
+    >
+      <span data-lang-content="en">{episodesSection.season1CalloutCta.en}</span>
+      <span data-lang-content="es">{episodesSection.season1CalloutCta.es}</span>
+    </a>
+  </div>
+</section>

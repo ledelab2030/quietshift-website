@@ -1,0 +1,102 @@
+---
+import Divider from "./Divider.astro";
+import WaitlistForm from "./WaitlistForm.astro";
+import { book, withBase } from "../config/site";
+
+const views: Array<{ key: "cover" | "jacket"; en: string; es: string }> = [
+  { key: "cover", en: "Front Cover", es: "Portada" },
+  { key: "jacket", en: "Full Jacket", es: "Sobrecubierta" },
+];
+---
+
+<section id="book" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+  <Divider />
+
+  <div data-book class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+    <div class="reveal flex flex-col items-center">
+      <div class="relative aspect-[2/3] w-full max-w-sm overflow-hidden rounded-xl border border-sand/15 shadow-2xl shadow-black/40">
+        <!-- CSS/SVG fallback cover, shown whenever a real cover file hasn't been dropped in yet -->
+        <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 h-full w-full" aria-hidden="true">
+          <defs>
+            <linearGradient id="bookSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2D364B" />
+              <stop offset="0.6" stop-color="#4D4859" />
+              <stop offset="1" stop-color="#9A6B58" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="600" fill="#1D2638" />
+          <rect width="400" height="392" fill="url(#bookSky)" />
+          <rect y="392" width="400" height="208" fill="#5C4A42" />
+          <rect y="390" width="400" height="3" fill="#F3E3D3" />
+          <circle cx="200" cy="386" r="46" fill="#E8B4A0" />
+          <text x="200" y="295" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="42" letter-spacing="8" fill="#F3EDE2">QUIET</text>
+          <text x="200" y="345" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="42" letter-spacing="8" fill="#F3EDE2">SHIFT</text>
+        </svg>
+
+        {
+          (
+            [
+              { view: "cover", lang: "en", src: book.images.coverEn },
+              { view: "jacket", lang: "en", src: book.images.jacketEn },
+              { view: "cover", lang: "es", src: book.images.coverEs },
+              { view: "jacket", lang: "es", src: book.images.jacketEs },
+            ] as const
+          ).map((entry) => (
+            <img
+              src={withBase(entry.src)}
+              alt={`Quiet Shift — Volume 1 ${entry.view === "cover" ? "cover" : "jacket"} (${entry.lang.toUpperCase()})`}
+              data-book-image={entry.view}
+              data-lang-content={entry.lang}
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover"
+              onerror="this.style.display='none'"
+            />
+          ))
+        }
+      </div>
+
+      <div class="mt-5 flex gap-2 rounded-full border border-sand/20 p-1 text-xs font-semibold" role="group" aria-label="Cover view">
+        {
+          views.map((v, i) => (
+            <button
+              type="button"
+              data-book-view={v.key}
+              class:list={["book-view-btn", "rounded-full px-3 py-1.5 transition-colors", { "is-active": i === 0 }]}
+            >
+              <span data-lang-content="en">{v.en}</span>
+              <span data-lang-content="es">{v.es}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="reveal">
+      <p class="eyebrow">
+        <span data-lang-content="en">{book.label.en}</span>
+        <span data-lang-content="es">{book.label.es}</span>
+      </p>
+
+      <h2 class="font-display mt-4 text-3xl font-medium text-parchment sm:text-4xl">
+        <span data-lang-content="en">{book.heading.en}</span>
+        <span data-lang-content="es">{book.heading.es}</span>
+      </h2>
+
+      <div class="mt-5 space-y-4 text-sm leading-relaxed text-parchment/85 sm:text-base">
+        <div data-lang-content="en">
+          {book.blurb.en.map((p) => <p>{p}</p>)}
+        </div>
+        <div data-lang-content="es">
+          {book.blurb.es.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+
+      <p class="mt-5 text-xs uppercase tracking-wide text-sand">
+        <span data-lang-content="en">{book.specs.en}</span>
+        <span data-lang-content="es">{book.specs.es}</span>
+      </p>
+
+      <WaitlistForm />
+    </div>
+  </div>
+</section>

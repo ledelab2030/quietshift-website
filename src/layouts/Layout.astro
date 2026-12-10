@@ -1,0 +1,115 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { absoluteUrl, withBase, brand, seo } from "../config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  /** JSON-LD blocks to merge into the page, in addition to Organization/Person which are always included. */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title = seo.titleEn,
+  description = seo.descriptionEn,
+  path = "/",
+  jsonLd = [],
+} = Astro.props;
+
+const canonical = absoluteUrl(path);
+const ogImage = absoluteUrl("/images/quiet-shift-og.jpg");
+
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: brand.publisher.org,
+  legalName: brand.publisher.org,
+  brand: brand.publisher.name,
+  url: absoluteUrl("/"),
+};
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: brand.author.name,
+  jobTitle: "Author, Educator & Researcher",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: brand.author.alumniOf,
+  },
+  knowsAbout: ["Educational Technology", "Industrial Engineering", "Stoic Philosophy", "Nervous System Regulation"],
+  founder: {
+    "@type": "Organization",
+    name: brand.publisher.name,
+  },
+  url: absoluteUrl("/#author"),
+};
+
+const allJsonLd = [organizationLd, personLd, ...jsonLd];
+---
+
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+
+    <meta name="theme-color" content="#1D2638" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    {allJsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem("qs-lang");
+          if (saved === "es") {
+            document.documentElement.setAttribute("data-lang", "es");
+            document.documentElement.setAttribute("lang", "es");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-amber focus:px-4 focus:py-2 focus:text-ink"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script src="../scripts/main.ts"></script>
+  </body>
+</html>

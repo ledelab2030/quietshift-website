@@ -1,0 +1,75 @@
+---
+import Divider from "./Divider.astro";
+import { philosophy, author, brand } from "../config/site";
+---
+
+<section id="author" class="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
+  <Divider />
+
+  <div class="reveal mx-auto max-w-2xl text-center">
+    <p class="eyebrow">
+      <span data-lang-content="en">{philosophy.eyebrow.en}</span>
+      <span data-lang-content="es">{philosophy.eyebrow.es}</span>
+    </p>
+    <p class="font-display mt-6 text-2xl italic leading-relaxed text-sunglow sm:text-3xl">
+      <span data-lang-content="en">{philosophy.pullQuote.en}</span>
+      <span data-lang-content="es">{philosophy.pullQuote.es}</span>
+    </p>
+  </div>
+
+  <div class="reveal mt-14 grid gap-8 sm:grid-cols-3">
+    {
+      philosophy.pillars.map((pillar) => (
+        <div class="border-t border-sand/20 pt-5 text-center sm:text-left">
+          <h3 class="font-display text-lg text-parchment">
+            <span data-lang-content="en">{pillar.titleEn}</span>
+            <span data-lang-content="es">{pillar.titleEs}</span>
+          </h3>
+          <p class="mt-2 text-sm text-sand">
+            <span data-lang-content="en">{pillar.subEn}</span>
+            <span data-lang-content="es">{pillar.subEs}</span>
+          </p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="reveal mt-20 overflow-hidden rounded-2xl bg-page text-ink">
+    <div class="px-6 pt-8 sm:px-12">
+      <div class="flex items-center justify-center" aria-hidden="true">
+        <div class="h-px flex-1" style="background-color: rgba(30,36,46,0.15);"></div>
+        <svg width="44" height="22" viewBox="0 0 44 22" class="mx-4 shrink-0" fill="none">
+          <path d="M2 20 A20 20 0 0 1 42 20" stroke="#9A6B58" stroke-width="1.25" />
+          <circle cx="22" cy="20" r="5.5" fill="#C88F6A" opacity="0.9" />
+        </svg>
+        <div class="h-px flex-1" style="background-color: rgba(30,36,46,0.15);"></div>
+      </div>
+    </div>
+
+    <div class="px-6 py-10 sm:px-12 sm:py-14">
+      <p class="eyebrow text-center" style="color: #9A6B58;">
+        <span data-lang-content="en">{author.heading.en}</span>
+        <span data-lang-content="es">{author.heading.es}</span>
+      </p>
+
+      <h3 class="font-display mt-4 text-center text-2xl tracking-wide sm:text-3xl">{author.name}</h3>
+      <p class="font-display mt-2 text-center text-sm italic" style="color: #6b5f52;">
+        <span data-lang-content="en">{author.credentials.en}</span>
+        <span data-lang-content="es">{author.credentials.es}</span>
+      </p>
+
+      <div class="mx-auto mt-8 max-w-2xl space-y-4 text-sm leading-relaxed sm:text-base">
+        <div data-lang-content="en">
+          {author.bio.en.map((p) => <p>{p}</p>)}
+        </div>
+        <div data-lang-content="es">
+          {author.bio.es.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+
+      <p class="mt-6 text-center text-xs uppercase tracking-wide" style="color: #9A6B58;">
+        {brand.author.name} · {brand.publisher.name}
+      </p>
+    </div>
+  </div>
+</section>

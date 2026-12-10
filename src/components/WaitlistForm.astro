@@ -1,0 +1,103 @@
+---
+import { book } from "../config/site";
+
+const endpoint = book.waitlist.endpoint;
+const hasEndpoint = Boolean(endpoint);
+---
+
+<div class="mt-8">
+  <p class="text-sm font-medium text-parchment/90">
+    <span data-lang-content="en">{book.waitlist.label.en}</span>
+    <span data-lang-content="es">{book.waitlist.label.es}</span>
+  </p>
+
+  {
+    hasEndpoint ? (
+      <form
+        data-waitlist-form
+        data-endpoint={endpoint}
+        action={endpoint}
+        method="post"
+        class="mt-3 flex flex-col gap-3 sm:flex-row"
+      >
+        <label class="sr-only" for="waitlist-email">
+          Email
+        </label>
+        <input
+          id="waitlist-email"
+          type="email"
+          name="email"
+          required
+          placeholder={book.waitlist.placeholder.en}
+          data-lang-content="en"
+          class="w-full rounded-full border border-sand/30 bg-transparent px-4 py-2.5 text-sm text-parchment placeholder:text-sand/60 focus:border-amber focus:outline-none"
+        />
+        <input
+          type="email"
+          name="email"
+          required
+          placeholder={book.waitlist.placeholder.es}
+          data-lang-content="es"
+          aria-hidden="true"
+          tabindex="-1"
+          class="hidden w-full rounded-full border border-sand/30 bg-transparent px-4 py-2.5 text-sm text-parchment placeholder:text-sand/60 focus:border-amber focus:outline-none"
+        />
+        <input type="hidden" name="language" value="en" data-lang-field />
+        <button
+          type="submit"
+          class="shrink-0 rounded-full bg-amber px-6 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-90 disabled:opacity-60"
+        >
+          <span data-lang-content="en">{book.waitlist.submit.en}</span>
+          <span data-lang-content="es">{book.waitlist.submit.es}</span>
+        </button>
+      </form>
+    ) : (
+      <div class="mt-3 flex flex-col gap-3 sm:flex-row">
+        <input
+          type="email"
+          disabled
+          placeholder={book.waitlist.placeholder.en}
+          data-lang-content="en"
+          class="w-full rounded-full border border-sand/20 bg-transparent px-4 py-2.5 text-sm text-sand/50 placeholder:text-sand/40"
+        />
+        <input
+          type="email"
+          disabled
+          placeholder={book.waitlist.placeholder.es}
+          data-lang-content="es"
+          class="w-full rounded-full border border-sand/20 bg-transparent px-4 py-2.5 text-sm text-sand/50 placeholder:text-sand/40"
+        />
+        <button
+          type="button"
+          disabled
+          class="shrink-0 rounded-full border border-sand/20 px-6 py-2.5 text-sm font-semibold text-sand/50"
+        >
+          <span data-lang-content="en">{book.waitlist.submit.en}</span>
+          <span data-lang-content="es">{book.waitlist.submit.es}</span>
+        </button>
+      </div>
+    )
+  }
+
+  <p
+    data-waitlist-status
+    data-confirm-en={book.waitlist.confirmation.en}
+    data-confirm-es={book.waitlist.confirmation.es}
+    data-error-en={book.waitlist.error.en}
+    data-error-es={book.waitlist.error.es}
+    data-disabled-en={book.waitlist.disabledNotice.en}
+    data-disabled-es={book.waitlist.disabledNotice.es}
+    hidden
+    class="mt-3 text-sm text-amber"
+  >
+  </p>
+
+  {
+    !hasEndpoint && (
+      <p class="mt-3 text-sm text-sand/70">
+        <span data-lang-content="en">{book.waitlist.disabledNotice.en}</span>
+        <span data-lang-content="es">{book.waitlist.disabledNotice.es}</span>
+      </p>
+    )
+  }
+</div>

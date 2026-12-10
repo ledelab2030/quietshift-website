@@ -1,0 +1,43 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Episodes from "../components/Episodes.astro";
+import BookSection from "../components/BookSection.astro";
+import Seasons from "../components/Seasons.astro";
+import Philosophy from "../components/Philosophy.astro";
+import { absoluteUrl, book, brand, seo } from "../config/site";
+
+const bookLd = {
+  "@context": "https://schema.org",
+  "@type": "Book",
+  name: book.titleEn,
+  alternateName: book.titleEs,
+  author: {
+    "@type": "Person",
+    name: brand.author.name,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: brand.publisher.name,
+    parentOrganization: {
+      "@type": "Organization",
+      name: brand.publisher.org,
+    },
+  },
+  workExample: [
+    { "@type": "Book", bookFormat: "https://schema.org/Paperback", inLanguage: "en" },
+    { "@type": "Book", bookFormat: "https://schema.org/EBook", inLanguage: "en" },
+    { "@type": "Book", bookFormat: "https://schema.org/Paperback", inLanguage: "es" },
+    { "@type": "Book", bookFormat: "https://schema.org/EBook", inLanguage: "es" },
+  ],
+  url: absoluteUrl("/#book"),
+};
+---
+
+<Layout title={seo.titleEn} description={seo.descriptionEn} path="/" jsonLd={[bookLd]}>
+  <Hero />
+  <Episodes />
+  <BookSection />
+  <Seasons />
+  <Philosophy />
+</Layout>

@@ -1,0 +1,69 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { brand, seo } from "../config/site";
+
+const title = {
+  en: "Privacy Notice — Quiet Shift",
+  es: "Aviso de Privacidad — Quiet Shift",
+};
+---
+
+<Layout
+  title={title.en}
+  description="How Quiet Shift and LedeLab Press handle waitlist emails. No third-party ad tracking."
+  path="/privacy"
+>
+  <section class="mx-auto max-w-2xl px-5 py-20 sm:px-8 sm:py-28">
+    <p class="eyebrow">
+      <span data-lang-content="en">PRIVACY</span>
+      <span data-lang-content="es">PRIVACIDAD</span>
+    </p>
+
+    <h1 class="font-display mt-4 text-3xl font-medium text-parchment sm:text-4xl">
+      <span data-lang-content="en">{title.en}</span>
+      <span data-lang-content="es">{title.es}</span>
+    </h1>
+
+    <div data-lang-content="en" class="mt-8 space-y-5 text-sm leading-relaxed text-parchment/85 sm:text-base">
+      <p>
+        Quiet Shift and LedeLab Press (LedeLab Group OÜ) do not run third-party advertising trackers
+        on this site. We don't sell, rent, or share your data with advertisers.
+      </p>
+      <p>
+        If you join the book waitlist, we store only your email address and your selected language
+        preference (EN or ES), so we can send you a single notification when Volume 1 launches. We
+        do not send recurring newsletters from this form.
+      </p>
+      <p>
+        You can ask to be removed from the waitlist at any time by writing to{" "}
+        <a href={`mailto:${brand.contactEmail}`} class="text-amber hover:underline">{brand.contactEmail}</a>.
+      </p>
+      <p>
+        This site stores a single, non-tracking preference in your browser's local storage — your
+        chosen language (EN/ES) — purely so the toggle remembers your choice on your next visit. It
+        is never transmitted anywhere and contains no personal data.
+      </p>
+    </div>
+
+    <div data-lang-content="es" class="mt-8 space-y-5 text-sm leading-relaxed text-parchment/85 sm:text-base">
+      <p>
+        Quiet Shift y LedeLab Press (LedeLab Group OÜ) no utilizan rastreadores publicitarios de
+        terceros en este sitio. No vendemos, alquilamos ni compartimos tus datos con anunciantes.
+      </p>
+      <p>
+        Si te unes a la lista de espera del libro, almacenamos únicamente tu correo electrónico y tu
+        preferencia de idioma (EN o ES), para poder enviarte un único aviso cuando el Volumen 1 esté
+        disponible. No enviamos boletines recurrentes desde este formulario.
+      </p>
+      <p>
+        Puedes solicitar que te eliminemos de la lista en cualquier momento escribiendo a{" "}
+        <a href={`mailto:${brand.contactEmail}`} class="text-amber hover:underline">{brand.contactEmail}</a>.
+      </p>
+      <p>
+        Este sitio guarda una sola preferencia, sin fines de rastreo, en el almacenamiento local de tu
+        navegador: el idioma elegido (EN/ES), únicamente para recordar tu elección en tu próxima
+        visita. Nunca se transmite a ningún lugar y no contiene datos personales.
+      </p>
+    </div>
+  </section>
+</Layout>
