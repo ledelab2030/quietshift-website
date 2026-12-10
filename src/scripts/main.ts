@@ -15,6 +15,10 @@ function setLang(lang: "en" | "es"): void {
   document.querySelectorAll<HTMLInputElement>("[data-lang-field]").forEach((field) => {
     field.value = lang;
   });
+  document.querySelectorAll<HTMLInputElement>("[data-placeholder-en]").forEach((field) => {
+    const placeholder = lang === "es" ? field.dataset.placeholderEs : field.dataset.placeholderEn;
+    if (placeholder) field.placeholder = placeholder;
+  });
   try {
     localStorage.setItem(LANG_KEY, lang);
   } catch {
@@ -64,6 +68,13 @@ function initBookToggle(): void {
   apply("cover");
 }
 
+function setWaitlistStatus(status: HTMLElement, key: "sending" | "confirm" | "error" | "disabled", messageKey: "En" | "Es"): void {
+  status.textContent = status.dataset[`${key}${messageKey}`] || "";
+  status.hidden = false;
+  status.classList.remove("text-amber", "text-red-400");
+  status.classList.add(key === "error" ? "text-red-400" : "text-amber");
+}
+
 function initWaitlistForm(): void {
   const form = document.querySelector<HTMLFormElement>("[data-waitlist-form]");
   if (!form) return;
@@ -77,14 +88,15 @@ function initWaitlistForm(): void {
     const messageKey = lang === "es" ? "Es" : "En";
 
     if (!endpoint) {
-      status.textContent = status.dataset[`disabled${messageKey}`] || "";
-      status.hidden = false;
+      setWaitlistStatus(status, "disabled", messageKey);
       return;
     }
 
-    const emailInput = form.querySelector<HTMLInputElement>('input[type="email"]');
+    const emailInput = form.querySelector<HTMLInputElement>("[data-waitlist-email]");
     const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     if (submitButton) submitButton.disabled = true;
+    if (emailInput) emailInput.disabled = true;
+    setWaitlistStatus(status, "sending", messageKey);
 
     try {
       const response = await fetch(endpoint, {
@@ -93,14 +105,13 @@ function initWaitlistForm(): void {
         body: JSON.stringify({ email: emailInput?.value ?? "", language: lang }),
       });
       if (!response.ok) throw new Error("waitlist request failed");
-      status.textContent = status.dataset[`confirm${messageKey}`] || "";
-      status.hidden = false;
+      setWaitlistStatus(status, "confirm", messageKey);
       form.reset();
     } catch {
-      status.textContent = status.dataset[`error${messageKey}`] || "";
-      status.hidden = false;
+      setWaitlistStatus(status, "error", messageKey);
     } finally {
       if (submitButton) submitButton.disabled = false;
+      if (emailInput) emailInput.disabled = false;
     }
   });
 }

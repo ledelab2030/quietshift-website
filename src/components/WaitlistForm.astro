@@ -29,18 +29,10 @@ const hasEndpoint = Boolean(endpoint);
           name="email"
           required
           placeholder={book.waitlist.placeholder.en}
-          data-lang-content="en"
+          data-waitlist-email
+          data-placeholder-en={book.waitlist.placeholder.en}
+          data-placeholder-es={book.waitlist.placeholder.es}
           class="w-full rounded-full border border-sand/30 bg-transparent px-4 py-2.5 text-sm text-parchment placeholder:text-sand/60 focus:border-amber focus:outline-none"
-        />
-        <input
-          type="email"
-          name="email"
-          required
-          placeholder={book.waitlist.placeholder.es}
-          data-lang-content="es"
-          aria-hidden="true"
-          tabindex="-1"
-          class="hidden w-full rounded-full border border-sand/30 bg-transparent px-4 py-2.5 text-sm text-parchment placeholder:text-sand/60 focus:border-amber focus:outline-none"
         />
         <input type="hidden" name="language" value="en" data-lang-field />
         <button
@@ -50,6 +42,23 @@ const hasEndpoint = Boolean(endpoint);
           <span data-lang-content="en">{book.waitlist.submit.en}</span>
           <span data-lang-content="es">{book.waitlist.submit.es}</span>
         </button>
+
+        <p
+          data-waitlist-status
+          data-sending-en={book.waitlist.sending.en}
+          data-sending-es={book.waitlist.sending.es}
+          data-confirm-en={book.waitlist.confirmation.en}
+          data-confirm-es={book.waitlist.confirmation.es}
+          data-error-en={book.waitlist.error.en}
+          data-error-es={book.waitlist.error.es}
+          data-disabled-en={book.waitlist.disabledNotice.en}
+          data-disabled-es={book.waitlist.disabledNotice.es}
+          hidden
+          role="status"
+          aria-live="polite"
+          class="basis-full text-sm text-amber"
+        >
+        </p>
       </form>
     ) : (
       <div class="mt-3 flex flex-col gap-3 sm:flex-row">
@@ -78,19 +87,6 @@ const hasEndpoint = Boolean(endpoint);
       </div>
     )
   }
-
-  <p
-    data-waitlist-status
-    data-confirm-en={book.waitlist.confirmation.en}
-    data-confirm-es={book.waitlist.confirmation.es}
-    data-error-en={book.waitlist.error.en}
-    data-error-es={book.waitlist.error.es}
-    data-disabled-en={book.waitlist.disabledNotice.en}
-    data-disabled-es={book.waitlist.disabledNotice.es}
-    hidden
-    class="mt-3 text-sm text-amber"
-  >
-  </p>
 
   {
     !hasEndpoint && (

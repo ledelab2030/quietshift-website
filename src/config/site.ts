@@ -245,6 +245,7 @@ export const book = {
     label: { en: "Get notified when Volume 1 launches", es: "Avísame cuando salga el Volumen 1" },
     placeholder: { en: "you@example.com", es: "tu@correo.com" },
     submit: { en: "Join the waitlist", es: "Unirme a la lista" },
+    sending: { en: "Sending…", es: "Enviando…" },
     confirmation: {
       en: "You're on the quiet list. No weekly spam—only one note when Volume 1 is ready.",
       es: "Ya estás en la lista tranquila. Sin spam semanal, solo un aviso cuando el Volumen 1 esté listo.",
