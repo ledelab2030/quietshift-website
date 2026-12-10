@@ -46,7 +46,7 @@ export const brand = {
   youtubeUrl: "https://www.youtube.com/@yourquietshift",
   season1PlaylistUrl: "https://www.youtube.com/playlist?list=PLHANXYlcJUCc",
   season2PlaylistUrl: "https://www.youtube.com/@yourquietshift/playlists",
-  contactEmail: "quietshift@ledelab.group",
+  contactEmail: "hello@yourquietshift.com",
   publisher: {
     name: "LedeLab Press",
     org: "LedeLab Group OÜ",
