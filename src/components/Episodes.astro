@@ -59,6 +59,22 @@ import { season2Episodes, episodesSection, esEpisodeNote, brand } from "../confi
 
   <div class="reveal mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-sand/15 bg-teal/40 p-6 text-center sm:flex-row sm:text-left">
     <p class="text-sm text-parchment/85">
+      <span data-lang-content="en">{episodesSection.season2Callout.en}</span>
+      <span data-lang-content="es">{episodesSection.season2Callout.es}</span>
+    </p>
+    <a
+      href={brand.season2PlaylistUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="whitespace-nowrap text-sm font-semibold text-amber hover:underline"
+    >
+      <span data-lang-content="en">{episodesSection.season2CalloutCta.en}</span>
+      <span data-lang-content="es">{episodesSection.season2CalloutCta.es}</span>
+    </a>
+  </div>
+
+  <div class="reveal mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl border border-sand/15 bg-teal/40 p-6 text-center sm:flex-row sm:text-left">
+    <p class="text-sm text-parchment/85">
       <span data-lang-content="en">{episodesSection.season1Callout.en}</span>
       <span data-lang-content="es">{episodesSection.season1Callout.es}</span>
     </p>

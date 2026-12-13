@@ -120,7 +120,7 @@ export const season2Episodes: Episode[] = [
     titleEs: "Por Qué No Puedes Relajarte Aunque Nada Esté Mal",
     themeEn: "Rest & nervous-system guilt",
     themeEs: "El descanso y la culpa del sistema nervioso",
-    youtubeUrl: "https://youtu.be/le4innqTJEM",
+    youtubeUrl: "https://youtu.be/Ie4innqTJEM",
     duration: "5:58",
     status: "live",
     thumbnailTag: "chair",
@@ -203,6 +203,11 @@ export const episodesSection = {
     es: "¿Buscas por dónde empezó?",
   },
   season1CalloutCta: { en: "Watch Season 1: ARMOR →", es: "Ver Temporada 1: ARMADURA →" },
+  season2Callout: {
+    en: "Want to watch the whole season in one go?",
+    es: "¿Quieres ver toda la temporada de una vez?",
+  },
+  season2CalloutCta: { en: "Watch Season 2: RELEASE →", es: "Ver Temporada 2: SOLTAR →" },
 };
 
 // ---------------------------------------------------------------------------
