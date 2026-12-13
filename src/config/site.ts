@@ -45,7 +45,7 @@ export const brand = {
   youtubeHandle: "@yourquietshift",
   youtubeUrl: "https://www.youtube.com/@yourquietshift",
   season1PlaylistUrl: "https://www.youtube.com/playlist?list=PLHANXYlcJUCc",
-  season2PlaylistUrl: "https://www.youtube.com/@yourquietshift/playlists",
+  season2PlaylistUrl: "https://www.youtube.com/playlist?list=PLKDltQe0dldo",
   contactEmail: "hello@yourquietshift.com",
   publisher: {
     name: "LedeLab Press",
@@ -120,9 +120,9 @@ export const season2Episodes: Episode[] = [
     titleEs: "Por Qué No Puedes Relajarte Aunque Nada Esté Mal",
     themeEn: "Rest & nervous-system guilt",
     themeEs: "El descanso y la culpa del sistema nervioso",
-    youtubeUrl: "",
-    duration: "",
-    status: "upcoming",
+    youtubeUrl: "https://youtu.be/le4innqTJEM",
+    duration: "5:58",
+    status: "live",
     thumbnailTag: "chair",
   },
   {
